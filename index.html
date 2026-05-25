@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026中国黑客松赛事导航</title>
+<title>2026黑客松赛事导航 | 中国 & 新加坡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -519,19 +519,19 @@ body::before {
 
 <section class="hero">
   <p class="hero-eyebrow">Hackathon Navigator</p>
-  <h1 class="hero-title">2026中国黑客松赛事导航</h1>
-  <p class="hero-subtitle">一站式发现全国 AI、Web3、开源黑客松赛事，按地区筛选，不错过每一个机会</p>
+  <h1 class="hero-title">2026黑客松赛事导航</h1>
+  <p class="hero-subtitle">一站式发现中国及新加坡 AI、Web3、开源黑客松赛事，按地区筛选，不错过每一个机会</p>
   <div class="hero-stats">
     <div class="stat-item">
-      <div class="stat-number" id="totalCount">55</div>
+      <div class="stat-number" id="totalCount">60</div>
       <div class="stat-label">收录赛事</div>
     </div>
     <div class="stat-item">
-      <div class="stat-number" id="openCount">20</div>
+      <div class="stat-number" id="openCount">24</div>
       <div class="stat-label">报名中</div>
     </div>
     <div class="stat-item">
-      <div class="stat-number">9</div>
+      <div class="stat-number">10</div>
       <div class="stat-label">覆盖地区</div>
     </div>
   </div>
@@ -548,6 +548,7 @@ body::before {
     <button class="filter-chip" data-region="港澳台">港澳台</button>
     <button class="filter-chip" data-region="西部/东北">西部/东北</button>
     <button class="filter-chip" data-region="Web3/区块链">Web3/区块链</button>
+    <button class="filter-chip" data-region="新加坡">新加坡 🇸🇬</button>
   </div>
   <div class="filter-row-2" id="statusFilters">
     <button class="status-chip" data-status="报名中">● 报名中</button>
@@ -637,6 +638,13 @@ const hackathons = [
   { name: "蚂蚁集团·第十一届黑客松", signupDeadline: "预计2026.06", eventDate: "预计2026.06", desc: "527技术日配套活动，内部+外部赛道", status: "待开放", region: "华东", tags: ["杭州", "蚂蚁"], link: "https://tech.antfin.com/" },
   { name: "火山引擎×扣子Agent大赛", signupDeadline: "预计2026.08", eventDate: "预计2026.08 上海", desc: "AI Agent开发，往年上海站举办", status: "待开放", region: "华东", tags: ["上海", "Agent"], link: "https://www.coze.cn/" },
   { name: "智谱AI·GLM应用开发赛", signupDeadline: "待定", eventDate: "待定", desc: "基于GLM大模型的应用创新开发", status: "待开放", region: "线上/全国", tags: ["大模型", "智谱"], link: "https://www.zhipuai.cn/" },
+
+  // 新加坡
+  { name: "WEEX AI Trading Hackathon Season 2", signupDeadline: "2026.05 开放中", eventDate: "2026.05-07（线上+线下）", desc: "AI量化交易策略大赛，总奖池$188万，实盘竞技", status: "报名中", region: "新加坡", tags: ["量化", "Crypto"], link: "https://www.weex.com/zh-CN/wiki/article/weex-ai-hackathon-season-2-96143" },
+  { name: "Cosdata × Nugen AI Hackathon", signupDeadline: "预计2026.06", eventDate: "预计2026.06 新加坡", desc: "生产级AI应用，Antler VC投资机会，$10K+奖池", status: "报名中", region: "新加坡", tags: ["AI应用", "VC"], link: "https://lu.ma/ya15ajpy" },
+  { name: "Sogni AI Global Student Hackathon", signupDeadline: "开放报名中", eventDate: "2026.08.16-26（线上）", desc: "NTU主办，AI+Web3，$4500奖金+2500万SOGNI代币", status: "报名中", region: "新加坡", tags: ["学生", "Web3"], link: "https://www.benzinga.com/pressreleases/25/08/47153544/sogni-ai-sponsors-global-hackathon-backed-by-25m-in-sogni-grants" },
+  { name: "TOKEN2049 Origins Hackathon", signupDeadline: "待开放（预计9月）", eventDate: "2026.10.07-08 新加坡", desc: "TOKEN2049配套赛事，$10万奖池，Web3+AI融合", status: "待开放", region: "新加坡", tags: ["Web3", "大会"], link: "https://www.token2049.com/" },
+  { name: "Empire Code Global AI Hackathon", signupDeadline: "2026.04（已截止）", eventDate: "2026.05 线上", desc: "面向8-16岁学生，AI+移动应用开发", status: "已截止", region: "新加坡", tags: ["青少年", "教育"], link: "https://empirecode.co/ai-mobile-app-competition-2026/" },
 ];
 
 // State
