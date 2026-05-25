@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026中国黑客松赛事导航</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #1a1a26;
+  --bg-card-hover: #22222f;
+  --text-primary: #f0f0f5;
+  --text-secondary: #9a9ab0;
+  --text-muted: #5a5a72;
+  --accent-green: #00e89d;
+  --accent-orange: #ffb347;
+  --accent-red: #ff6b6b;
+  --accent-blue: #6bc5ff;
+  --accent-purple: #b388ff;
+  --border: #2a2a3a;
+  --glow-green: rgba(0, 232, 157, 0.15);
+  --glow-orange: rgba(255, 179, 71, 0.15);
+  --glow-red: rgba(255, 107, 107, 0.1);
+  --glow-blue: rgba(107, 197, 255, 0.15);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  padding: 80px 24px 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(0, 232, 157, 0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 60%, rgba(107, 197, 255, 0.04) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(179, 136, 255, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent-green);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s ease forwards 0.2s;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s ease forwards 0.4s;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 300;
+  max-width: 500px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s ease forwards 0.6s;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 36px;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s ease forwards 0.8s;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-green);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Filter Section */
+.filter-section {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 24px;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s ease;
+}
+
+.filter-section.scrolled {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.filter-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.filter-chip {
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Noto Sans SC', sans-serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: var(--glow-green);
+}
+
+.filter-chip.active {
+  border-color: var(--accent-green);
+  background: var(--accent-green);
+  color: var(--bg-primary);
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(0, 232, 157, 0.3);
+}
+
+.filter-row-2 {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.status-chip {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: 'Noto Sans SC', sans-serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.status-chip:hover, .status-chip.active {
+  border-color: currentColor;
+}
+
+.status-chip[data-status="报名中"] { --chip-color: var(--accent-green); }
+.status-chip[data-status="即将截止"] { --chip-color: var(--accent-orange); }
+.status-chip[data-status="已截止"] { --chip-color: var(--accent-red); }
+.status-chip[data-status="待开放"] { --chip-color: var(--accent-blue); }
+
+.status-chip.active {
+  color: var(--chip-color);
+  border-color: var(--chip-color);
+  background: color-mix(in srgb, var(--chip-color) 10%, transparent);
+}
+
+/* Cards Grid */
+.cards-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.cards-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  padding-left: 4px;
+}
+
+.cards-count span {
+  color: var(--accent-green);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: cardIn 0.4s ease forwards;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent-green)), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent-green)) 30%, var(--border));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.card-title a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.card-title a:hover {
+  color: var(--accent-green);
+}
+
+.card-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-badge.open {
+  background: var(--glow-green);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 232, 157, 0.3);
+}
+
+.card-badge.closing {
+  background: var(--glow-orange);
+  color: var(--accent-orange);
+  border: 1px solid rgba(255, 179, 71, 0.3);
+}
+
+.card-badge.closed {
+  background: var(--glow-red);
+  color: var(--accent-red);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.card-badge.upcoming {
+  background: var(--glow-blue);
+  color: var(--accent-blue);
+  border: 1px solid rgba(107, 197, 255, 0.3);
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.card-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card-tag.region {
+  color: var(--accent-purple);
+  border-color: rgba(179, 136, 255, 0.2);
+  background: rgba(179, 136, 255, 0.08);
+}
+
+.card-dates {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.card-date-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.card-date-item .date-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.card-date-item .date-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.card-date-item .date-value {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.card-date-item.signup .date-value {
+  color: var(--accent-orange);
+}
+
+.card-date-item.event .date-value {
+  color: var(--accent-blue);
+}
+
+/* Link Button */
+.card-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: 'Noto Sans SC', sans-serif;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.card-link-btn:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: var(--glow-green);
+  transform: translateX(2px);
+}
+
+.card-link-btn svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.25s ease;
+}
+
+.card-link-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.card-link-btn.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--text-muted);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.empty-state-text {
+  font-size: 15px;
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero { padding: 60px 20px 40px; }
+  .hero-stats { gap: 24px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .filter-container { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px; }
+  .filter-section { padding: 12px 16px; }
+  .cards-section { padding: 24px 16px 60px; }
+  .card { padding: 20px; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="hero-eyebrow">Hackathon Navigator</p>
+  <h1 class="hero-title">2026中国黑客松赛事导航</h1>
+  <p class="hero-subtitle">一站式发现全国 AI、Web3、开源黑客松赛事，按地区筛选，不错过每一个机会</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number" id="totalCount">55</div>
+      <div class="stat-label">收录赛事</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="openCount">20</div>
+      <div class="stat-label">报名中</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">9</div>
+      <div class="stat-label">覆盖地区</div>
+    </div>
+  </div>
+</section>
+
+<section class="filter-section" id="filterSection">
+  <div class="filter-container" id="regionFilters">
+    <button class="filter-chip active" data-region="全部">全部</button>
+    <button class="filter-chip" data-region="线上/全国">线上/全国</button>
+    <button class="filter-chip" data-region="华东">华东</button>
+    <button class="filter-chip" data-region="华北">华北</button>
+    <button class="filter-chip" data-region="华南">华南</button>
+    <button class="filter-chip" data-region="华中">华中</button>
+    <button class="filter-chip" data-region="港澳台">港澳台</button>
+    <button class="filter-chip" data-region="西部/东北">西部/东北</button>
+    <button class="filter-chip" data-region="Web3/区块链">Web3/区块链</button>
+  </div>
+  <div class="filter-row-2" id="statusFilters">
+    <button class="status-chip" data-status="报名中">● 报名中</button>
+    <button class="status-chip" data-status="即将截止">● 即将截止</button>
+    <button class="status-chip" data-status="待开放">● 待开放</button>
+    <button class="status-chip" data-status="已截止">● 已截止</button>
+  </div>
+</section>
+
+<section class="cards-section">
+  <p class="cards-count">显示 <span id="visibleCount">55</span> / 55 场赛事</p>
+  <div class="cards-grid" id="cardsGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="empty-state-icon">🔍</div>
+    <p class="empty-state-text">没有找到匹配的赛事，试试其他筛选条件</p>
+  </div>
+</section>
+
+<script>
+const hackathons = [
+  // 线上/全国
+  { name: "MindSpore量子计算黑客松（第八届）", signupDeadline: "2026.06.21", eventDate: "2026.06-08（线上）", desc: "量子启发算法、组合优化赛道，需先完成热身赛", status: "报名中", region: "线上/全国", tags: ["量子计算", "开源"], link: "https://micos.genomics.cn/mindspore/" },
+  { name: "CCKS2026 大模型行为调控评测", signupDeadline: "2026.07.15", eventDate: "2026.07-08（线上）", desc: "浙大×天池联合主办，聚焦大模型知识调控与行为引导技术", status: "报名中", region: "线上/全国", tags: ["大模型", "NLP"], link: "https://tianchi.aliyun.com/competition/entrance/532479" },
+  { name: "挑战杯「揭榜挂帅」擂台赛·AI赛道", signupDeadline: "2026.06.30", eventDate: "2026.11-12 上海决赛", desc: "上海徐汇主擂台，擂主奖金30万，全日制高校在校生可参", status: "报名中", region: "线上/全国", tags: ["高校", "AI"], link: "https://2026.tiaozhanbei.net" },
+  { name: "中国「人工智能+」创新创业挑战赛", signupDeadline: "校赛 2026.06.20", eventDate: "2026.07 总决赛", desc: "AI+制造/医疗/新能源，千万级投资对接", status: "报名中", region: "线上/全国", tags: ["创业", "AI+"], link: "https://caiiec.caai.cn/" },
+  { name: "全国青少年AI创新挑战赛（第九届）", signupDeadline: "2026.05.31", eventDate: "2026.08 线下决赛", desc: "面向中小学生，线上选拔+8月线下决赛，完全免费", status: "即将截止", region: "线上/全国", tags: ["青少年", "公益"], link: "http://aiic.china61.org.cn" },
+  { name: "抖音AI创变者计划·黑客松联赛", signupDeadline: "各站陆续开放", eventDate: "2026.05-09 全国多站", desc: "高校生专属，总奖池100万+，全国多站巡回", status: "报名中", region: "线上/全国", tags: ["抖音", "高校"], link: "https://aiia.douyin.com/" },
+  { name: "腾讯云黑客松·游戏开发挑战赛", signupDeadline: "2026.09.01", eventDate: "2026.09 深圳总决赛", desc: "AI驱动游戏创作，1-3人团队，多赛区路演", status: "报名中", region: "线上/全国", tags: ["游戏", "腾讯"], link: "https://gamejam.qq.com/" },
+  { name: "华为昇腾AI创新大赛2026", signupDeadline: "预计2026年中", eventDate: "2026.10 全国总决赛", desc: "企业赛道+高校赛道，覆盖25个赛区", status: "待开放", region: "线上/全国", tags: ["华为", "昇腾"], link: "https://www.hiascend.com/" },
+  { name: "Datawhale AI夏令营", signupDeadline: "预计2026.07", eventDate: "2026.07-08（线上）", desc: "免费参与，大模型/CV/NLP实战，Learning by Doing", status: "待开放", region: "线上/全国", tags: ["学习", "免费"], link: "https://datawhale.club" },
+  { name: "通义千问AI挑战赛", signupDeadline: "持续开放", eventDate: "长期（线上）", desc: "Agent Builder创意赛+Code能力算法赛，奖金17.7万", status: "报名中", region: "线上/全国", tags: ["阿里", "大模型"], link: "https://tianchi.aliyun.com/" },
+  { name: "IEEE AICAS 2026 Grand Challenge", signupDeadline: "2026.05.28", eventDate: "2026.06（线上）", desc: "边缘设备VLM部署优化，奖金$7100", status: "即将截止", region: "线上/全国", tags: ["学术", "边缘AI"], link: "https://tianchi.aliyun.com/competition/entrance/532451" },
+  { name: "UNESCAP全球黑客松·数字贸易监管", signupDeadline: "2026.05.15（已截止）", eventDate: "2026.06（线上）", desc: "联合国主办，全程线上，费用全包", status: "已截止", region: "线上/全国", tags: ["联合国", "贸易"], link: "https://gjfy.situ.edu.cn/info/1009/1807.htm" },
+  { name: "环球黑客松·高校联赛2026", signupDeadline: "已截止", eventDate: "2026.01-03 多站", desc: "魔搭社区，12所顶尖高校联合发起", status: "已截止", region: "线上/全国", tags: ["高校", "开源"], link: "https://www.modelscope.cn/" },
+  { name: "2026金砖国家工业创新大赛·AI赛道", signupDeadline: "已截止", eventDate: "2026.05 厦门决赛", desc: "人工智能应用创新，昆明选拔→厦门总决赛", status: "已截止", region: "线上/全国", tags: ["金砖", "国际"], link: "https://news.qq.com/rain/a/20260427A089HA00" },
+  { name: "百度飞桨黑客马拉松（新一期）", signupDeadline: "预计2026.09", eventDate: "预计2026年Q4", desc: "开源框架+国产硬件适配赛道", status: "待开放", region: "线上/全国", tags: ["百度", "开源"], link: "https://www.paddlepaddle.org.cn/" },
+  { name: "华为HDC·鸿蒙开发者大赛", signupDeadline: "预计2026年中", eventDate: "预计2026年Q3-Q4", desc: "HarmonyOS应用创新开发", status: "待开放", region: "线上/全国", tags: ["华为", "鸿蒙"], link: "https://developer.huawei.com/consumer/cn/" },
+
+  // 华东
+  { name: "WAIC OPC独立先锋挑战赛", signupDeadline: "2026.07.10（创新赛道）", eventDate: "2026.07 上海WAIC", desc: "一人公司/超级个体，7月WAIC上海总决赛，冠军5万", status: "报名中", region: "华东", tags: ["上海", "创业"], link: "https://www.worldaic.com.cn" },
+  { name: "大模型创意创新应用大赛（复旦）", signupDeadline: "2026.06.24", eventDate: "2026.07上旬 颁奖", desc: "复旦数据科学实验室主办，一等奖2万元", status: "报名中", region: "华东", tags: ["上海", "大模型"], link: "https://datascience.fudan.edu.cn/9e/81/c13525a499329/page.htm" },
+  { name: "上海·徐汇量子黑客松", signupDeadline: "2026.05.06（已截止）", eventDate: "2026.05.10-11", desc: "48小时极限编程，五大产业应用赛道", status: "已截止", region: "华东", tags: ["上海", "量子"], link: "https://www.xuhui.gov.cn/" },
+  { name: "抖音AI创变者·上海金山站", signupDeadline: "已截止", eventDate: "2026.05.15-17", desc: "漕泾数字游民村，乡村振兴+AI内容", status: "已截止", region: "华东", tags: ["上海", "抖音"], link: "https://sh.people.com.cn/n2/2026/0519/c134768-41585006.html" },
+  { name: "腾讯云黑客松·华东赛区", signupDeadline: "开发中", eventDate: "2026.07 上海路演", desc: "AI游戏创作，上海站", status: "报名中", region: "华东", tags: ["上海", "游戏"], link: "https://gamejam.qq.com/" },
+  { name: "抖音AI创变者·合肥模立方站", signupDeadline: "已截止", eventDate: "2026.05.16-17", desc: "AI体验+视觉搜索赛道，140余名选手", status: "已截止", region: "华东", tags: ["合肥", "抖音"], link: "https://www.hf365.com/hfzx/system/2026/05/16/030062894.shtml" },
+  { name: "云简业财AI Hackathon走进上外贸", signupDeadline: "2026.03.01（已截止）", eventDate: "2026.05 决赛", desc: "会计学院×云简业财，6-8人组队", status: "已截止", region: "华东", tags: ["上海", "财务AI"], link: "https://www.suibe.edu.cn/kjxy/2026/0129/c18622a192649/page.htm" },
+  { name: "数字中国创新大赛·AI赛道", signupDeadline: "2026.03.31（已截止）", eventDate: "2026.04 福州峰会", desc: "华为承办，AI融百业，福州决赛", status: "已截止", region: "华东", tags: ["福州", "政务"], link: "http://www.dcic-china.com" },
+  { name: "抖音AI创变者·山东站", signupDeadline: "已截止", eventDate: "2026.05.09-10 济南", desc: "济南齐鲁软件园，互动空间赛道", status: "已截止", region: "华东", tags: ["济南", "抖音"], link: "https://jsjxy.sdut.edu.cn/_t523/2026/0421/c3221a562468/page.htm" },
+  { name: "南京晓庄学院·AI应用场景创新赛", signupDeadline: "2026.06.20", eventDate: "2026.06-07", desc: "高校内部赛事，AI应用创新", status: "报名中", region: "华东", tags: ["南京", "高校"], link: "https://ste.njxzc.edu.cn/" },
+
+  // 华北
+  { name: "腾讯云黑客松·华北赛区", signupDeadline: "开发中", eventDate: "2026.06 北京路演", desc: "AI游戏创作，北京站路演", status: "报名中", region: "华北", tags: ["北京", "游戏"], link: "https://gamejam.qq.com/" },
+  { name: "京西智谷AI创新创业大赛", signupDeadline: "2026.04.30（已截止）", eventDate: "2026.08 北京决赛", desc: "OPC组+先锋组，决赛8月AI PARK路演", status: "已截止", region: "华北", tags: ["北京", "创业"], link: "https://finance.sina.com.cn/wm/2026-04-03/doc-inhtichc3034204.shtml" },
+  { name: "Ultra Maker黑客松·北京站", signupDeadline: "已截止", eventDate: "2026.04.06 北京海淀", desc: "海淀，AI创业主题", status: "已截止", region: "华北", tags: ["北京", "创业"], link: "https://cs.huodongxing.com/org/111375425820" },
+  { name: "超聚变AI Hackathon", signupDeadline: "已截止", eventDate: "2026.05.17-19", desc: "AI重构软件开发范式，模型驱动研发", status: "已截止", region: "华北", tags: ["北京", "DevAI"], link: "https://career.buaa.edu.cn/" },
+  { name: "WAIC OPC·北京城市赛", signupDeadline: "进行中", eventDate: "2026.05 北京复赛", desc: "城市嘉年华，角逐10强晋级WAIC总决赛", status: "报名中", region: "华北", tags: ["北京", "创业"], link: "https://www.worldaic.com.cn" },
+  { name: "世界智能产业博览会·黑客松", signupDeadline: "已截止", eventDate: "2026.05.24 天津", desc: "天津天开高教科创园，42小时极限赛", status: "已截止", region: "华北", tags: ["天津", "智博会"], link: "https://www.tj.gov.cn/sy/tjxw/202605/t20260525_7304600.html" },
+  { name: "环球黑客松·哈工大站", signupDeadline: "2026.02.10（已截止）", eventDate: "2026.02 哈尔滨", desc: "AI应用开发，跨学科协作", status: "已截止", region: "华北", tags: ["哈尔滨", "高校"], link: "https://today.hit.edu.cn/article/2026/01/14/127286" },
+
+  // 华南
+  { name: "腾讯云黑客松·总决赛", signupDeadline: "各赛区晋级", eventDate: "2026.09 深圳", desc: "深圳，腾讯全球数字生态大会期间", status: "报名中", region: "华南", tags: ["深圳", "腾讯"], link: "https://gamejam.qq.com/" },
+  { name: "灵拓LTOP·华南复赛路演", signupDeadline: "2026.05.30", eventDate: "2026.05.30 深圳", desc: "OPC华南赛区联动，人人可参与", status: "即将截止", region: "华南", tags: ["深圳", "OPC"], link: "https://www.sohu.com/a/1025830340_121124529" },
+  { name: "WAIC OPC·深圳城市赛", signupDeadline: "进行中", eventDate: "2026.05 深圳", desc: "城市嘉年华路演，争夺赛区冠军", status: "报名中", region: "华南", tags: ["深圳", "创业"], link: "https://www.worldaic.com.cn" },
+  { name: "GOAT Network·深圳AI×Web3", signupDeadline: "已截止", eventDate: "2026.03.14 深圳", desc: "Bitcoin L2 + AI Agent实战", status: "已截止", region: "华南", tags: ["深圳", "Web3"], link: "https://www.goat.network/" },
+
+  // 华中
+  { name: "BuilderX恰同学少年·黑客松", signupDeadline: "开发中", eventDate: "2026.06中旬 长沙", desc: "长沙智谷，智能硬件+Agent赛道，奖金5万+", status: "报名中", region: "华中", tags: ["长沙", "硬件"], link: "https://builderx.csdn.net/activity?pId=3252" },
+  { name: "腾讯云黑客松·华中赛区", signupDeadline: "开发中", eventDate: "2026.07 武汉路演", desc: "AI游戏创作，武汉站", status: "报名中", region: "华中", tags: ["武汉", "游戏"], link: "https://gamejam.qq.com/" },
+
+  // 港澳台
+  { name: "BEYOND HACK DAY·澳门", signupDeadline: "2026.05.08（已截止）", eventDate: "2026.05.28-30 澳门", desc: "百万奖金，AI四大赛道，澳门威尼斯人", status: "已截止", region: "港澳台", tags: ["澳门", "AI"], link: "https://segmentfault.com/a/1190000047559972" },
+  { name: "腾讯云黑客松·港澳赛区", signupDeadline: "开发中", eventDate: "2026.07 港澳路演", desc: "AI游戏创作，港澳赛区路演", status: "报名中", region: "港澳台", tags: ["港澳", "游戏"], link: "https://gamejam.qq.com/" },
+
+  // 西部/东北
+  { name: "WAIC OPC·城市嘉年华10城", signupDeadline: "进行中", eventDate: "2026.05 多城市", desc: "覆盖西安等城市，独立先锋路演", status: "报名中", region: "西部/东北", tags: ["多城市", "OPC"], link: "https://www.worldaic.com.cn" },
+  { name: "昆明·金砖AI赛道选拔赛", signupDeadline: "已截止", eventDate: "2026.04.27 昆明", desc: "人工智能应用创新，优秀项目推荐厦门", status: "已截止", region: "西部/东北", tags: ["昆明", "金砖"], link: "https://news.qq.com/rain/a/20260427A089HA00" },
+  { name: "沈阳·UNESCAP全球黑客松", signupDeadline: "2026.05.15（已截止）", eventDate: "2026.06（线上）", desc: "联合国主办线上赛，沈阳工学院承接", status: "已截止", region: "西部/东北", tags: ["沈阳", "国际"], link: "https://gjfy.situ.edu.cn/info/1009/1807.htm" },
+
+  // Web3/区块链
+  { name: "Mantle 2026图灵测试黑客松", signupDeadline: "第二阶段开放中", eventDate: "2026.Q2（线上）", desc: "12万美元奖金，AI Agent+链上金融", status: "报名中", region: "Web3/区块链", tags: ["线上", "DeFi"], link: "https://www.hackquest.io/" },
+  { name: "Moonshot Universe黑客松", signupDeadline: "已截止", eventDate: "2026.Q1 东京决赛", desc: "RWA/DeFi七大赛道，千万美元投资机会", status: "已截止", region: "Web3/区块链", tags: ["线上", "投资"], link: "https://dorahacks.io/hackathon/creditcoin-moonshot-universe/" },
+  { name: "0G×HackQuest亚太黑客松", signupDeadline: "2026.05.09（已截止）", eventDate: "2026.05 评审", desc: "15万美元，AI链上记忆/可验证金融", status: "已截止", region: "Web3/区块链", tags: ["线上", "AI+Web3"], link: "https://www.hackquest.io/hackathons/0GHackathon" },
+  { name: "Agent Economy on Bitcoin (GOAT)", signupDeadline: "2026.03.15（已截止）", eventDate: "2026.03.18 Demo Day", desc: "AI智能体+BTC L2，x402支付协议", status: "已截止", region: "Web3/区块链", tags: ["线上", "Bitcoin"], link: "https://segmentfault.com/a/1190000047619509" },
+  { name: "国际开源黑客松·数字游民", signupDeadline: "已截止", eventDate: "2026.01.11 上海", desc: "上海外滩FTC，开源×数字游民主题", status: "已截止", region: "Web3/区块链", tags: ["上海", "开源"], link: "https://www.coinworldnet.com/article/square/4439631" },
+
+  // Additional entries
+  { name: "蚂蚁集团·第十一届黑客松", signupDeadline: "预计2026.06", eventDate: "预计2026.06", desc: "527技术日配套活动，内部+外部赛道", status: "待开放", region: "华东", tags: ["杭州", "蚂蚁"], link: "https://tech.antfin.com/" },
+  { name: "火山引擎×扣子Agent大赛", signupDeadline: "预计2026.08", eventDate: "预计2026.08 上海", desc: "AI Agent开发，往年上海站举办", status: "待开放", region: "华东", tags: ["上海", "Agent"], link: "https://www.coze.cn/" },
+  { name: "智谱AI·GLM应用开发赛", signupDeadline: "待定", eventDate: "待定", desc: "基于GLM大模型的应用创新开发", status: "待开放", region: "线上/全国", tags: ["大模型", "智谱"], link: "https://www.zhipuai.cn/" },
+];
+
+// State
+let activeRegion = "全部";
+let activeStatus = null;
+
+// Render
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  const empty = document.getElementById('emptyState');
+  const countEl = document.getElementById('visibleCount');
+
+  const filtered = hackathons.filter(h => {
+    const regionMatch = activeRegion === "全部" || h.region === activeRegion;
+    const statusMatch = !activeStatus || h.status === activeStatus;
+    return regionMatch && statusMatch;
+  });
+
+  countEl.textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+
+  grid.style.display = 'grid';
+  empty.style.display = 'none';
+
+  grid.innerHTML = filtered.map((h, i) => {
+    const badgeClass = h.status === '报名中' ? 'open' : h.status === '即将截止' ? 'closing' : h.status === '已截止' ? 'closed' : 'upcoming';
+    const accentColor = h.status === '报名中' ? 'var(--accent-green)' : h.status === '即将截止' ? 'var(--accent-orange)' : h.status === '已截止' ? 'var(--accent-red)' : 'var(--accent-blue)';
+    const titleContent = h.link ? `<a href="${h.link}" target="_blank" rel="noopener">${h.name}</a>` : h.name;
+    const tagsHtml = h.tags.map(t => `<span class="card-tag">${t}</span>`).join('');
+    const arrowSvg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+    const linkBtn = h.link
+      ? `<a href="${h.link}" target="_blank" rel="noopener" class="card-link-btn">查看详情 ${arrowSvg}</a>`
+      : `<span class="card-link-btn disabled">暂无链接</span>`;
+    const calendarIcon = `<svg class="date-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v3M11 1v3"/></svg>`;
+    const clockIcon = `<svg class="date-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>`;
+
+    return `
+      <div class="card" style="--card-accent: ${accentColor}; animation-delay: ${i * 0.03}s">
+        <div class="card-header">
+          <div class="card-title">${titleContent}</div>
+          <span class="card-badge ${badgeClass}">${h.status}</span>
+        </div>
+        <p class="card-desc">${h.desc}</p>
+        <div class="card-dates">
+          <div class="card-date-item signup">
+            ${clockIcon}
+            <span class="date-label">报名截止</span>
+            <span class="date-value">${h.signupDeadline}</span>
+          </div>
+          <div class="card-date-item event">
+            ${calendarIcon}
+            <span class="date-label">比赛时间</span>
+            <span class="date-value">${h.eventDate}</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <div class="card-tags">
+            <span class="card-tag region">${h.region}</span>
+            ${tagsHtml}
+          </div>
+        </div>
+        ${linkBtn}
+      </div>
+    `;
+  }).join('');
+}
+
+// Region filter
+document.getElementById('regionFilters').addEventListener('click', e => {
+  if (!e.target.classList.contains('filter-chip')) return;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  activeRegion = e.target.dataset.region;
+  renderCards();
+});
+
+// Status filter
+document.getElementById('statusFilters').addEventListener('click', e => {
+  if (!e.target.classList.contains('status-chip')) return;
+  const clicked = e.target.dataset.status;
+  if (activeStatus === clicked) {
+    activeStatus = null;
+    e.target.classList.remove('active');
+  } else {
+    document.querySelectorAll('.status-chip').forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active');
+    activeStatus = clicked;
+  }
+  renderCards();
+});
+
+// Sticky shadow
+const filterSection = document.getElementById('filterSection');
+window.addEventListener('scroll', () => {
+  filterSection.classList.toggle('scrolled', window.scrollY > 200);
+});
+
+// Init
+renderCards();
+</script>
+</body>
+</html>
